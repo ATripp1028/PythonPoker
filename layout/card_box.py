@@ -13,24 +13,36 @@ class CardBox(Widget):
     .orange { color: darkorange }
     .blue   { color: dodgerblue }
     """
-    def __init__(self, card: Card, id: str):
+    def __init__(self, card: Card, id: str, is_visible: bool):
         super().__init__()
         self.card: Card = card
         self.id: str = id
+        self.is_visible: bool = is_visible
 
     def compose(self):
         suit_symbol = SUIT_GLYPHS[self.card.suit]
         short_rank = self.get_short_rank()
-        body = "\n".join([
-            f"{short_rank}      ",
-            "",
-            f"{suit_symbol}",
-            "",
-            f"     {'' if short_rank == '10' else ' '}{short_rank}"
-        ])
+        color = SUIT_PALETTES['classic'][self.card.suit] if self.is_visible else "white"
+        body: str = ""
+        if self.is_visible:
+            body = "\n".join([
+                f"{short_rank}      ",
+                "",
+                f"{suit_symbol}",
+                "",
+                f"     {'' if short_rank == '10' else ' '}{short_rank}"
+            ])
+        else:
+            body = "\n".join([
+                "",
+                "",
+                "?",
+                "",
+                ""
+            ])
         yield Static(
             content=body,
-            classes=f"{SUIT_PALETTES['classic'][self.card.suit]}"
+            classes=f"{color}"
         )
 
     def get_short_rank(self) -> str:

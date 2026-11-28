@@ -23,8 +23,9 @@ SUIT_PALETTES = {
     },
 }
 HAND_SIZE = 5
-SMALL_BLIND = 10
-BIG_BLIND = 20
+STARTING_CHIPS = 100
+MIN_BET = 1
+MAX_BET = 10
 
 class GameStage(Enum):
     BETTING_1 = 1

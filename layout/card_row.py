@@ -15,15 +15,17 @@ class CardRow(Widget):
     }
     .card-label { text-align: center }
     """
-    def __init__(self, cards: list[Card]):
+    def __init__(self, cards: list[Card], is_human: bool):
         super().__init__()
         self.cards: list[Card] = cards
+        self.is_human: bool = is_human
 
     def compose(self):
         with Horizontal(id="cards_and_numbers"):
             for i, card in enumerate(self.cards):
                 with Vertical(id=f"card-{i}", classes="card-slot"):
-                    yield CardBox(card, f"card-{i}")
-                    yield Static(
+                    yield CardBox(card, f"card-{i}", self.is_human)
+                    if self.is_human:
+                        yield Static(
                         f"[{i + 1}]", id=f"card-{i}-label", classes="card-label"
-                )
+                        )

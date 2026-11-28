@@ -42,6 +42,9 @@ class Table(Widget):
             self.hide_betting_input()
             self.update()
 
+    def apply_bet_error(self):
+        input = self.query_one("#bet", Input).add_class("hidden")
+
     def hide_betting_input(self):
         self.query_one("#bet", Input).add_class("hidden")
 
