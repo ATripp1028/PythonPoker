@@ -15,6 +15,7 @@ class PlayerPanel(Widget):
         self.player: Player = player
         self.chips: int = player.chips
         self.bet: int = 0
+        self.border_title: str = title
 
     def compose(self):
         with Vertical(id="panel"):

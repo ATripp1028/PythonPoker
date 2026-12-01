@@ -1,7 +1,7 @@
 from textual.containers import Horizontal, Vertical
 from textual.widget import Widget
 
-from layout.player_panel import PlayerPanel
+from layout.dealer_panel import DealerPanel
 from layout.sidebar import Sidebar
 from layout.user_panel import UserPanel
 from model.game import Game
@@ -29,7 +29,7 @@ class Table(Widget):
     def compose(self):
         with Horizontal(id="game"):
             with Vertical(id="players"):
-                yield PlayerPanel(player=self.dealer, id="dealer", title="Dealer")
+                yield DealerPanel(player=self.dealer)
                 yield UserPanel(player=self.player)
             yield Sidebar("sidebar", game=self.game)
 
