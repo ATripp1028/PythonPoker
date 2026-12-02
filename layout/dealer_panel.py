@@ -1,4 +1,5 @@
-from textual.containers import Vertical
+from textual.containers import Horizontal, Vertical
+from textual.widgets import Label
 
 from layout.card_row import CardRow
 from layout.player_panel import PlayerPanel
@@ -11,4 +12,6 @@ class DealerPanel(PlayerPanel):
 
     def compose(self):
         with Vertical(id="panel"):
+            with Horizontal(id="dealer_status"):
+                yield Label(f"Bet: {self.bet_amount}", id="bet")
             yield CardRow(self.player.hand.cards, False)

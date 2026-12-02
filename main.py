@@ -2,6 +2,7 @@ from textual.app import App, ComposeResult
 from textual.binding import Binding
 from textual.widgets import Footer, Header
 
+from constants import MAX_BET, MIN_BET
 from layout.table import Table
 from layout.user_panel import UserPanel
 from model.game import Game
@@ -13,8 +14,8 @@ class PyPoker(App):
     """
     BINDINGS = [
         Binding("ctrl+q", "quit", "Quit"),
-        Binding('+', "increase_bet", "Increase Bet"),
-        Binding('-', "decrease_bet", "Decrease Bet")
+        Binding(">,.,+", "increase_bet", "Increase Bet"),
+        Binding("<,comma,-", "decrease_bet", "Decrease Bet")
     ]
 
     def __init__(self):
@@ -31,11 +32,13 @@ class PyPoker(App):
 
     def action_increase_bet(self):
         user_panel = self.query_one("#you", UserPanel)
-        user_panel.bet_amount += 1
+        if user_panel.bet_amount < MAX_BET:
+            user_panel.bet_amount += 1
 
     def action_decrease_bet(self):
         user_panel = self.query_one("#you", UserPanel)
-        user_panel.bet_amount -= 1
+        if user_panel.bet_amount > MIN_BET:
+            user_panel.bet_amount -= 1
 
 
 if __name__ == "__main__":
