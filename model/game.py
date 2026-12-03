@@ -11,7 +11,6 @@ class Game:
         self.deck: list[Card] = []
         self.dealer: Player = Player()
         self.player: Player = Player(True)
-        self.pot: int = 0
         self.game_stage: GameStage = GameStage.BETTING_1
 
     def build_deck(self):
@@ -34,4 +33,3 @@ class Game:
     def bet(self, player: Player, chips: int):
         player.chips -= chips
         player.bet_amount += chips
-        self.pot += chips
