@@ -53,3 +53,4 @@ venvPath = "."
 venv = ".venv"
 reportImplicitOverride = false
 reportUnusedCallResult = false
+reportUnannotatedClassAttribute = false

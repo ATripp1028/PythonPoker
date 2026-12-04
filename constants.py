@@ -28,6 +28,6 @@ MIN_BET = 1
 MAX_BET = 10
 
 class GameStage(Enum):
-    BETTING_1 = 1
-    DISCARD = 2
-    BETTING_2 = 3
+    INITIAL_DRAW = 0
+    ACTIONS = 1
+    APPLY_DAMAGE = 2

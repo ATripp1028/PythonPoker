@@ -1,11 +1,12 @@
-from textual.app import App, ComposeResult
+from textual.app import App
 from textual.binding import Binding
 from textual.widgets import Footer, Header
 
-from constants import MAX_BET, MIN_BET
+from constants import MAX_BET, MIN_BET, GameStage
 from layout.table import Table
 from layout.user_panel import UserPanel
 from model.game import Game
+from utils import is_betting_action
 
 
 class PyPoker(App):
@@ -14,18 +15,17 @@ class PyPoker(App):
     """
     BINDINGS = [
         Binding("ctrl+q", "quit", "Quit"),
+        Binding("<,comma,-", "decrease_bet", "Decrease Bet"),
         Binding(">,.,+", "increase_bet", "Increase Bet"),
-        Binding("<,comma,-", "decrease_bet", "Decrease Bet")
+        Binding("enter", "submit", "Submit Bet and Discard")
     ]
 
     def __init__(self):
         super().__init__()
-        self.game: Game = Game()
-        self.game.build_deck()
-        self.game.shuffle_deck()
-        self.game.deal_cards()
+        self.game = Game()
+        self.game.handle_initial_draw()
 
-    def compose(self) -> ComposeResult:
+    def compose(self):
         yield Header()
         yield Table(self.game)
         yield Footer()
@@ -39,6 +39,19 @@ class PyPoker(App):
         user_panel = self.query_one("#you", UserPanel)
         if user_panel.bet_amount > MIN_BET:
             user_panel.bet_amount -= 1
+
+    def action_submit(self):
+        pass
+
+    def check_action(self, action: str, parameters: tuple[object, ...]) -> bool | None:
+        if action == "quit":
+            return True
+        if (
+            is_betting_action(action) and
+            self.game.game_stage == GameStage.ACTIONS
+        ):
+            return True
+        return False
 
 
 if __name__ == "__main__":

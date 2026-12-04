@@ -11,8 +11,7 @@ class Game:
         self.deck: list[Card] = []
         self.dealer: Player = Player()
         self.player: Player = Player(True)
-        self.pot: int = 0
-        self.game_stage: GameStage = GameStage.BETTING_1
+        self.game_stage = GameStage.INITIAL_DRAW
 
     def build_deck(self):
         for suit in SUITS:
@@ -34,4 +33,17 @@ class Game:
     def bet(self, player: Player, chips: int):
         player.chips -= chips
         player.bet_amount += chips
-        self.pot += chips
+
+    def handle_game_stage(self):
+        if self.game_stage == GameStage.INITIAL_DRAW:
+            self.handle_initial_draw()
+        if self.game_stage == GameStage.ACTIONS:
+            pass
+        if self.game_stage == GameStage.APPLY_DAMAGE:
+            pass
+
+    def handle_initial_draw(self):
+        self.build_deck()
+        self.shuffle_deck()
+        self.deal_cards()
+        self.game_stage = GameStage.ACTIONS
