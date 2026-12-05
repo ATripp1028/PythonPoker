@@ -14,4 +14,4 @@ class DealerPanel(PlayerPanel):
         with Vertical(id="panel"):
             with Horizontal(id="dealer_status"):
                 yield Label(f"Bet: {self.bet_amount}", id="bet")
-            yield CardRow(self.player.hand.cards, False)
+            yield CardRow(self.player.hand.cards, False, id="dealer-card-row")

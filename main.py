@@ -3,6 +3,7 @@ from textual.binding import Binding
 from textual.widgets import Footer, Header
 
 from constants import MAX_BET, MIN_BET, GameStage
+from layout.card_box import CardBox
 from layout.table import Table
 from layout.user_panel import UserPanel
 from model.game import Game
@@ -17,7 +18,12 @@ class PyPoker(App):
         Binding("ctrl+q", "quit", "Quit"),
         Binding("<,comma,-", "decrease_bet", "Decrease Bet"),
         Binding(">,.,+", "increase_bet", "Increase Bet"),
-        Binding("enter", "submit", "Submit Bet and Discard")
+        Binding("enter", "submit", "Submit Bet and Discard"),
+        Binding("1", "select_card(1)", "Select Card", key_display="[1-5]"),
+        Binding("2", "select_card(2)", show=False),
+        Binding("3", "select_card(3)", show=False),
+        Binding("4", "select_card(4)", show=False),
+        Binding("5", "select_card(5)", show=False)
     ]
 
     def __init__(self):
@@ -39,6 +45,10 @@ class PyPoker(App):
         user_panel = self.query_one("#you", UserPanel)
         if user_panel.bet_amount > MIN_BET:
             user_panel.bet_amount -= 1
+
+    def action_select_card(self, index: int):
+        user_panel: UserPanel = self.query_one("#you", UserPanel)
+        user_panel.toggle_select_card(index)
 
     def action_submit(self):
         pass

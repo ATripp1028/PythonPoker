@@ -1,3 +1,4 @@
+from textual.reactive import reactive
 from textual.widget import Widget
 from textual.widgets import Static
 
@@ -7,12 +8,17 @@ from model.card import Card
 
 class CardBox(Widget):
     DEFAULT_CSS = """
-    Static  { border: round white; width: 9; text-align: center }
-    .red    { color: red }
-    .white  { color: white }
-    .orange { color: darkorange }
-    .blue   { color: dodgerblue }
+    Static          { width: 9; text-align: center }
+    .red            { color: red }
+    .white          { color: white }
+    .orange         { color: darkorange }
+    .blue           { color: dodgerblue }
+    .yellow-border  { border: round yellow }
+    .white-border   { border: round white }
     """
+
+    is_selected = reactive(False)
+
     def __init__(self, card: Card, id: str, is_visible: bool):
         super().__init__()
         self.card: Card = card
@@ -22,7 +28,7 @@ class CardBox(Widget):
     def compose(self):
         suit_symbol = SUIT_GLYPHS[self.card.suit]
         short_rank = self.get_short_rank()
-        color = SUIT_PALETTES['classic'][self.card.suit] if self.is_visible else "white"
+        color = self.get_box_color()
         body: str = ""
         if self.is_visible:
             body = "\n".join([
@@ -42,8 +48,14 @@ class CardBox(Widget):
             ])
         yield Static(
             content=body,
+            id="card-body",
             classes=f"{color}"
         )
+
+    def get_box_color(self):
+        if self.is_visible:
+            return SUIT_PALETTES['classic'][self.card.suit]
+        return "white"
 
     def get_short_rank(self) -> str:
         match self.card.rank:
@@ -57,3 +69,11 @@ class CardBox(Widget):
                 return "J"
             case _:
                 return self.card.rank
+
+    def toggle_select_card(self):
+        self.is_selected = not self.is_selected
+
+    def watch_is_selected(self, val: bool):
+        self.query_one(f".{self.get_box_color()}", Static).update_classes(
+            { "yellow-border": val, "white-border": not val }
+        )
