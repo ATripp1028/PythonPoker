@@ -58,7 +58,8 @@ class CardBox(Widget):
         return "white"
 
     def get_short_rank(self) -> str:
-        match self.card.rank:
+        rank_str = self.card.get_rank_name()
+        match rank_str:
             case "Ace":
                 return "A"
             case "King":
@@ -68,7 +69,7 @@ class CardBox(Widget):
             case "Jack":
                 return "J"
             case _:
-                return self.card.rank
+                return rank_str
 
     def toggle_select_card(self):
         self.is_selected = not self.is_selected

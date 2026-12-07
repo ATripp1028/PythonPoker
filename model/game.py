@@ -1,6 +1,6 @@
 from random import shuffle
 
-from constants import HAND_SIZE, RANKS, SUITS, GameStage
+from constants import HAND_SIZE, SUITS, GameStage
 from model.card import Card
 from model.player import Player
 
@@ -15,7 +15,7 @@ class Game:
 
     def build_deck(self):
         for suit in SUITS:
-            for rank in RANKS:
+            for rank in range(2, 15):
                 self.deck.append(Card(rank, suit))
 
         return self.deck

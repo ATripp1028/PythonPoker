@@ -1,16 +1,16 @@
 from functools import total_ordering
 
-from constants import RANKS, SUITS
+from constants import SUITS
 
 
 @total_ordering
 class Card:
-    def __init__(self, rank: str, suit: str) -> None:
-        self.rank: str = rank
+    def __init__(self, rank: int, suit: str) -> None:
+        self.rank: int = rank
         self.suit: str = suit
 
     def __str__(self) -> str:
-        return f"{self.rank} of {self.suit}"
+        return f"{self.get_rank_name()} of {self.suit}"
 
     def __eq__(self, other):
         if not isinstance(other, Card):
@@ -20,8 +20,21 @@ class Card:
     def __lt__(self, other):
         if not isinstance(other, Card):
             return False
-        if RANKS.index(self.rank) > RANKS.index(other.rank):
+        if self.rank < other.rank:
             return True
         if self.rank == other.rank and SUITS.index(self.suit) > SUITS.index(other.suit):
             return True
         return False
+
+    def get_rank_name(self):
+        match self.rank:
+            case 11:
+                return "Jack"
+            case 12:
+                return "Queen"
+            case 13:
+                return "King"
+            case 14:
+                return "Ace"
+            case _:
+                return str(self.rank)
