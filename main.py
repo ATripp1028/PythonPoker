@@ -3,7 +3,6 @@ from textual.binding import Binding
 from textual.widgets import Footer, Header
 
 from constants import MAX_BET, MIN_BET, GameStage
-from layout.card_box import CardBox
 from layout.table import Table
 from layout.user_panel import UserPanel
 from model.game import Game
