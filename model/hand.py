@@ -14,6 +14,29 @@ class Hand:
     def draw_card(self, card: Card):
         self.cards.append(card)
 
+    def get_poker_hand(self):
+        sorted_cards = sorted(self.cards)
+
+        card_1 = sorted_cards[0]
+        card_2 = sorted_cards[1]
+        card_3 = sorted_cards[2]
+        card_4 = sorted_cards[3]
+        card_5 = sorted_cards[4]
+
+        if card_1.rank == card_4.rank:
+            return "Four of a Kind"
+        if card_1.rank == card_3.rank and card_4.rank == card_5.rank:
+            return "Full House"
+        if card_3.rank == card_5.rank and card_1.rank == card_2.rank:
+            return "Full House"
+        if card_1.rank == card_3.rank:
+            return "Three of a Kind"
+        if card_1.rank == card_2.rank and card_3.rank == card_4.rank:
+            return "Two Pair"
+        if card_1.rank == card_2.rank and card_4.rank == card_5.rank:
+            return "Two Pair"
+        return "High Card"
+
     def get_high_card(self):
         return sorted(self.cards)[4]
 
@@ -61,7 +84,7 @@ class Hand:
         if middle_card_rank == rank_2:# TOAK is in back, check for pair in front
             return sorted_cards[1].rank == rank_1
         # if the middle card is not the same rank as either the first or last card, then
-        # this isn't a full house
+        # then there is no TOAK, which means this isn't a full house
         return False
 
     def is_straight(self):

@@ -31,3 +31,16 @@ class GameStage(Enum):
     INITIAL_DRAW = 0
     ACTIONS = 1
     APPLY_DAMAGE = 2
+
+POKER_HANDS = {
+    "High Card": 1,
+    "Pair": 2,
+    "Two Pair": 3,
+    "Three of a Kind": 4,
+    "Straight": 5,
+    "Flush": 6,
+    "Full House": 10,
+    "Four of a Kind": 25,
+    "Straight Flush": 50,
+    "Royal Flush": 800
+}
