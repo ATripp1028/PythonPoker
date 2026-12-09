@@ -23,79 +23,50 @@ class Hand:
         card_4 = sorted_cards[3]
         card_5 = sorted_cards[4]
 
+        is_straight = self.is_straight(sorted_cards)
+        is_flush = self.is_flush()
+
+        if is_straight and is_flush and card_1.rank == 10:
+            return "Royal Flush"
+        if is_straight and is_flush:
+            return "Straight Flush"
         if card_1.rank == card_4.rank:
             return "Four of a Kind"
         if card_1.rank == card_3.rank and card_4.rank == card_5.rank:
             return "Full House"
         if card_3.rank == card_5.rank and card_1.rank == card_2.rank:
             return "Full House"
+        if self.is_flush():
+            return "Flush"
+        if is_straight:
+            return "Straight"
         if card_1.rank == card_3.rank:
             return "Three of a Kind"
         if card_1.rank == card_2.rank and card_3.rank == card_4.rank:
             return "Two Pair"
         if card_1.rank == card_2.rank and card_4.rank == card_5.rank:
             return "Two Pair"
+        if self.is_pair(sorted_cards):
+            return "Pair"
         return "High Card"
-
-    def get_high_card(self):
-        return sorted(self.cards)[4]
-
-    def is_pair(self):
-        for card in self.cards:
-            if sum(1 for x in self.cards if x.rank == card.rank) >= 2:
-                return True
-        return False
-
-    def is_three_of_a_kind(self):
-        for card in self.cards:
-            if sum(1 for x in self.cards if x.rank == card.rank) >= 3:
-                return True
-        return False
-
-    def is_four_of_a_kind(self):
-        for card in self.cards:
-            if sum(1 for x in self.cards if x.rank == card.rank) >= 4:
-                return True
-        return False
-
-    def is_two_pair(self):
-        pairs = 0
-        for card in self.cards:
-            if sum(1 for x in self.cards if x.rank == card.rank) >= 2:
-                pairs += 1
-            if pairs >= 2:
-                return True
-        return False
 
     def is_flush(self):
         return sum(1 for x in self.cards if x.suit == self.cards[0].suit) == 5
 
-    def is_full_house(self):
-        # There are only 2 possible ranks for cards in a valid full house, and this
-        # strategy takes advantage of that.
-        sorted_cards = sorted(self.cards)
-        rank_1 = sorted_cards[0].rank
-        rank_2 = sorted_cards[4].rank
-
-        middle_card_rank = sorted_cards[2].rank
-
-        if middle_card_rank == rank_1:# TOAK is in front, check for pair in back
-            return sorted_cards[3].rank == rank_2
-        if middle_card_rank == rank_2:# TOAK is in back, check for pair in front
-            return sorted_cards[1].rank == rank_1
-        # if the middle card is not the same rank as either the first or last card, then
-        # then there is no TOAK, which means this isn't a full house
-        return False
-
-    def is_straight(self):
-        sorted_cards = sorted(self.cards)
+    def is_straight(self, sorted_cards: list[Card]):
         prev_rank = sorted_cards[0].rank
-        for i, card in enumerate(sorted_cards, 1):
-            pass
+        if sorted_cards[0].rank == 14:# if the last card is an Ace, check if its a Ace-5
+            for i in range(1,4):
+                if sorted_cards[i].rank != i + 1:
+                    return False
+        for i in range(1, 5):
+            if sorted_cards[i].rank != prev_rank + 1:
+                return False
+        return True
+
+    def is_pair(self, sorted_cards: list[Card]):
+        for i in range(1,4):
+            if sorted_cards[i].rank == sorted_cards[i - 1].rank:
+                return True
+
         return False
-
-    def is_straight_flush(self):
-        return self.is_flush() and self.is_straight()
-
-    def is_royal_flush(self):
-        return self.is_straight_flush() and sorted(self.cards)[0].rank == "10"
