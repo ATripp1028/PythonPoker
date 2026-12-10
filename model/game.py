@@ -30,10 +30,6 @@ class Game:
 
         return self.player.hand, self.dealer.hand
 
-    def bet(self, player: Player, chips: int):
-        player.chips -= chips
-        player.bet_amount += chips
-
     def handle_game_stage(self):
         if self.game_stage == GameStage.INITIAL_DRAW:
             self.handle_initial_draw()
@@ -47,3 +43,6 @@ class Game:
         self.shuffle_deck()
         self.deal_cards()
         self.game_stage = GameStage.ACTIONS
+
+    def handle_player_bet(self):
+        pass# TODO: score hand, let dealer bet,

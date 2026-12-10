@@ -1,4 +1,5 @@
 from enum import Enum
+from typing import Literal
 
 RANKS = ["Ace", "King", "Queen", "Jack", "10", "9", "8", "7", "6", "5", "4", "3", "2"]
 SUITS = ["Spades", "Hearts", "Diamonds", "Clubs"]
@@ -32,7 +33,27 @@ class GameStage(Enum):
     ACTIONS = 1
     APPLY_DAMAGE = 2
 
-POKER_HANDS = {
+POKER_HANDS = Literal[
+    "High Card",
+    "Pair",
+    "Two Pair",
+    "Three of a Kind",
+    "Straight",
+    "Flush",
+    "Full House",
+    "Four of a Kind",
+    "Straight Flush",
+    "Royal Flush"
+]
+FIVE_CARD_HANDS = [
+    "Straight",
+    "Flush",
+    "Full House",
+    "Straight Flush",
+    "Royal Flush"
+]
+
+POKER_HAND_SCORES = {
     "High Card": 1,
     "Pair": 2,
     "Two Pair": 3,
