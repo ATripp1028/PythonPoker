@@ -4,7 +4,7 @@ from model.card import Card
 
 class Hand:
     def __init__(self) -> None:
-        self.cards: list[Card] = []
+        self.cards: list[Card | None] = []
 
     def __str__(self) -> str:
         card_names: list[str] = []
@@ -12,11 +12,20 @@ class Hand:
             card_names.append(str(card))
         return ", ".join(card_names)
 
+    def get_sorted_hand(self):
+        return sorted(card for card in self.cards if card is not None)
+
     def draw_card(self, card: Card):
         self.cards.append(card)
 
+    def discard_one(self, index: int):
+        self.cards[index] = None
+
+    def draw_one_card(self, index: int, card: Card):
+        self.cards[index] = card
+
     def get_poker_hand(self) -> POKER_HANDS:
-        sorted_cards = sorted(self.cards)
+        sorted_cards = self.get_sorted_hand()
 
         card_1 = sorted_cards[0]
         card_2 = sorted_cards[1]
@@ -26,7 +35,7 @@ class Hand:
 
         is_pair = self.is_pair(sorted_cards)
         is_straight = not is_pair and self.is_straight(sorted_cards)
-        is_flush = self.is_flush()
+        is_flush = self.is_flush(sorted_cards)
 
         if is_straight and is_flush and card_1.rank == 10:
             return "Royal Flush"
@@ -52,8 +61,8 @@ class Hand:
             return "Pair"
         return "High Card"
 
-    def is_flush(self):
-        return sum(1 for x in self.cards if x.suit == self.cards[0].suit) == 5
+    def is_flush(self, sorted_cards: list[Card]):
+        return sum(1 for card in sorted_cards if card.suit == sorted_cards[0].suit) == 5
 
     def is_straight(self, sorted_cards: list[Card]):
         prev_rank = sorted_cards[0].rank
@@ -75,12 +84,14 @@ class Hand:
 
     def score_hand(self):
         poker_hand: POKER_HANDS = self.get_poker_hand()
-        sorted_cards: list[Card] = sorted(self.cards)
+        sorted_cards: list[Card] = self.get_sorted_hand()
 
         if (poker_hand == "High Card"):
             return sorted_cards[4]
         if poker_hand in FIVE_CARD_HANDS:
-            return sum(card.rank for card in self.cards) * POKER_HAND_SCORES[poker_hand]
+            return (
+                sum(card.rank for card in sorted_cards) * POKER_HAND_SCORES[poker_hand]
+            )
         if (poker_hand == "Two Pair"):
             score = 0
             for i in range(1,5):

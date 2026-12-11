@@ -1,8 +1,12 @@
+import time
+
 from textual.app import App
 from textual.binding import Binding
 from textual.widgets import Footer, Header
 
 from constants import MAX_BET, MIN_BET, GameStage
+from layout.card_box import CardBox
+from layout.card_row import CardRow
 from layout.table import Table
 from layout.user_panel import UserPanel
 from model.game import Game
@@ -50,7 +54,17 @@ class PyPoker(App):
         user_panel.toggle_select_card(index)
 
     def action_submit(self):
-        pass
+        user_card_row = self.query_one("#user_card_row", CardRow)
+
+        selected_indexes: list[int] = user_card_row.get_selected_cards()
+
+        for index in selected_indexes:
+            self.game.player.hand.discard_one(index)
+            time.sleep(1)
+
+        for index in selected_indexes:
+            self.game.player.hand.draw_one_card(index, self.game.deck.pop())
+            time.sleep(1)
 
     def check_action(self, action: str, parameters: tuple[object, ...]) -> bool | None:
         if action == "quit":

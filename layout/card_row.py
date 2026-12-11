@@ -1,6 +1,7 @@
 from textual.containers import Horizontal, Vertical
+from textual.reactive import reactive
 from textual.widget import Widget
-from textual.widgets import Static
+from textual.widgets import Placeholder, Static
 
 from layout.card_box import CardBox
 from model.card import Card
@@ -9,6 +10,7 @@ from model.card import Card
 class CardRow(Widget):
     DEFAULT_CSS = """
     CardBox     { width: auto; height: auto }
+    Placeholder { width: 9 }
     .card-slot {
         width: auto;
         margin-right: 1
@@ -16,16 +18,22 @@ class CardRow(Widget):
     .card-label { text-align: center }
     .yellow     { color: yellow }
     """
-    def __init__(self, cards: list[Card], is_human: bool, id: str):
+
+    cards: reactive[list[Card | None]] = reactive([])
+
+    def __init__(self, cards: list[Card | None], is_human: bool, id: str):
         super().__init__(id=id)
-        self.cards: list[Card] = cards
+        self.cards = cards
         self.is_human: bool = is_human
 
     def compose(self):
         with Horizontal(id="cards_and_numbers"):
             for i, card in enumerate(self.cards):
                 with Vertical(classes="card-slot"):
-                    yield CardBox(card, f"card-{i + 1}", self.is_human)
+                    if card is not None:
+                        yield CardBox(card, f"card-{i + 1}", self.is_human)
+                    if card is None:
+                        yield Placeholder()
                     if self.is_human:
                         yield Static(
                             content=f"[{i + 1}]",
@@ -36,3 +44,12 @@ class CardRow(Widget):
     def toggle_select_card(self, index: int):
         self.query_one(f"#card-{index}", CardBox).toggle_select_card()
         self.query_one(f"#card-{index}-label", Static).toggle_class("yellow").refresh()
+
+    def get_selected_cards(self):
+        return [
+            i for i, card_box in enumerate(self.query(CardBox).nodes)
+            if card_box.is_selected
+        ]
+
+    def watch_cards(self):
+        self.query(CardBox).refresh()
