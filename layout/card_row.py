@@ -19,7 +19,7 @@ class CardRow(Widget):
     .yellow     { color: yellow }
     """
 
-    cards: reactive[list[Card | None]] = reactive([])
+    cards: reactive[list[Card | None]] = reactive([], recompose=True)
 
     def __init__(self, cards: list[Card | None], is_human: bool, id: str):
         super().__init__(id=id)
@@ -31,13 +31,13 @@ class CardRow(Widget):
             for i, card in enumerate(self.cards):
                 with Vertical(classes="card-slot"):
                     if card is not None:
-                        yield CardBox(card, f"card-{i + 1}", self.is_human)
+                        yield CardBox(card, f"card-{i}", self.is_human)
                     if card is None:
                         yield Placeholder()
                     if self.is_human:
                         yield Static(
                             content=f"[{i + 1}]",
-                            id=f"card-{i + 1}-label",
+                            id=f"card-{i}-label",
                             classes="card-label"
                         )
 
@@ -47,9 +47,9 @@ class CardRow(Widget):
 
     def get_selected_cards(self):
         return [
-            i for i, card_box in enumerate(self.query(CardBox).nodes)
-            if card_box.is_selected
+            i for i, card in enumerate(self.cards)
+            if card is not None and self.query_one(f"#card-{i}", CardBox).is_selected
         ]
 
-    def watch_cards(self):
-        self.query(CardBox).refresh()
+    def update_cards(self):
+        self.mutate_reactive(CardRow.cards)

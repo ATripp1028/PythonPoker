@@ -1,3 +1,4 @@
+import asyncio
 import time
 
 from textual.app import App
@@ -51,20 +52,23 @@ class PyPoker(App):
 
     def action_select_card(self, index: int):
         user_panel: UserPanel = self.query_one("#you", UserPanel)
-        user_panel.toggle_select_card(index)
+        user_panel.toggle_select_card(index - 1)
 
-    def action_submit(self):
+    async def action_submit(self):
         user_card_row = self.query_one("#user_card_row", CardRow)
 
         selected_indexes: list[int] = user_card_row.get_selected_cards()
 
         for index in selected_indexes:
             self.game.player.hand.discard_one(index)
-            time.sleep(1)
+            user_card_row.update_cards()
+            await asyncio.sleep(1)
 
         for index in selected_indexes:
-            self.game.player.hand.draw_one_card(index, self.game.deck.pop())
-            time.sleep(1)
+            card = self.game.deck.pop()
+            self.game.player.hand.draw_one_card(index, card)
+            user_card_row.update_cards()
+            await asyncio.sleep(1)
 
     def check_action(self, action: str, parameters: tuple[object, ...]) -> bool | None:
         if action == "quit":
