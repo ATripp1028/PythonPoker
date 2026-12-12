@@ -10,7 +10,7 @@ from model.card import Card
 class CardRow(Widget):
     DEFAULT_CSS = """
     CardBox     { width: auto; height: auto }
-    Placeholder { width: 9 }
+    Placeholder { width: 9; visibility: hidden }
     .card-slot {
         width: auto;
         margin-right: 1
