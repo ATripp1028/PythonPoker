@@ -14,6 +14,7 @@ class UserPanel(PlayerPanel):
         with Vertical(id="panel"):
             with Horizontal(id="user_status"):
                 yield Label(f"Bet: {self.bet_amount}", id="bet")
+                yield Label(f"Chips: {self.player.chips}", id="chips")
             yield CardRow(self.player.hand.cards, True, id="user_card_row")
 
     def toggle_select_card(self, index: int):

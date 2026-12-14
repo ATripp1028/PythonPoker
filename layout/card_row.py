@@ -19,7 +19,7 @@ class CardRow(Widget):
     .yellow     { color: yellow }
     """
 
-    cards: reactive[list[Card | None]] = reactive([], recompose=True)
+    cards: reactive[list[Card | None]] = reactive(list, recompose=True)
 
     def __init__(self, cards: list[Card | None], is_human: bool, id: str):
         super().__init__(id=id)

@@ -87,7 +87,7 @@ class Hand:
         sorted_cards: list[Card] = self.get_sorted_hand()
 
         if (poker_hand == "High Card"):
-            return sorted_cards[4]
+            return sorted_cards[4].rank
         if poker_hand in FIVE_CARD_HANDS:
             return (
                 sum(card.rank for card in sorted_cards) * POKER_HAND_SCORES[poker_hand]

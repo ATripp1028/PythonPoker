@@ -5,9 +5,10 @@ from textual.app import App
 from textual.binding import Binding
 from textual.widgets import Footer, Header
 
-from constants import MAX_BET, MIN_BET, GameStage
+from constants import MAX_BET, MIN_BET, PAUSE_DELAY, GameStage
 from layout.card_box import CardBox
 from layout.card_row import CardRow
+from layout.dealer_panel import DealerPanel
 from layout.table import Table
 from layout.user_panel import UserPanel
 from model.game import Game
@@ -20,8 +21,8 @@ class PyPoker(App):
     """
     BINDINGS = [
         Binding("ctrl+q", "quit", "Quit"),
-        Binding("<,comma,-", "decrease_bet", "Decrease Bet"),
-        Binding(">,.,+", "increase_bet", "Increase Bet"),
+        Binding("<,comma,-,left", "decrease_bet", "Decrease Bet"),
+        Binding(">,.,+,right", "increase_bet", "Increase Bet"),
         Binding("enter", "submit", "Submit Bet and Discard"),
         Binding("1", "select_card(1)", "Select Card", key_display="[1-5]"),
         Binding("2", "select_card(2)", show=False),
@@ -33,6 +34,8 @@ class PyPoker(App):
     def __init__(self):
         super().__init__()
         self.game = Game()
+        self.player = self.game.player
+        self.dealer = self.game.dealer
         self.game.handle_initial_draw()
 
     def compose(self):
@@ -56,19 +59,28 @@ class PyPoker(App):
 
     async def action_submit(self):
         user_card_row = self.query_one("#user_card_row", CardRow)
+        dealer_panel = self.query_one("#dealer", DealerPanel)
 
         selected_indexes: list[int] = user_card_row.get_selected_cards()
 
         for index in selected_indexes:
-            self.game.player.hand.discard_one(index)
+            self.player.hand.discard_one(index)
             user_card_row.update_cards()
-            await asyncio.sleep(1)
+            await asyncio.sleep(PAUSE_DELAY)
 
         for index in selected_indexes:
             card = self.game.deck.pop()
-            self.game.player.hand.draw_one_card(index, card)
+            self.player.hand.draw_one_card(index, card)
             user_card_row.update_cards()
-            await asyncio.sleep(1)
+            await asyncio.sleep(PAUSE_DELAY)
+
+        bet = self.query_one("#you", UserPanel).bet_amount
+
+        points = self.player.hand.score_hand() * bet
+
+        self.dealer.take_damage(points)
+        dealer_panel.update_chips()
+
 
     def check_action(self, action: str, parameters: tuple[object, ...]) -> bool | None:
         if action == "quit":

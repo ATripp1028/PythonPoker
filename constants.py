@@ -65,3 +65,5 @@ POKER_HAND_SCORES = {
     "Straight Flush": 50,
     "Royal Flush": 800
 }
+
+PAUSE_DELAY = 0.5
