@@ -4,9 +4,7 @@ from textual.app import App
 from textual.binding import Binding
 from textual.widgets import Footer, Header
 
-from constants import MAX_BET, MIN_BET, PAUSE_DELAY, GameStage
-from layout.card_row import CardRow
-from layout.dealer_panel import DealerPanel
+from constants import MAX_BET, MIN_BET, GameStage
 from layout.table import Table
 from layout.user_panel import UserPanel
 from model.game import Game

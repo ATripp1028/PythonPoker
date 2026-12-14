@@ -66,12 +66,15 @@ class Hand:
 
     def is_straight(self, sorted_cards: list[Card]):
         prev_rank = sorted_cards[0].rank
-        if sorted_cards[0].rank == 14:# if the last card is an Ace, check if its a Ace-5
-            for i in range(1,4):
-                if sorted_cards[i].rank != i + 1:
-                    return False
-        for i in range(1, 5):
-            if sorted_cards[i].rank != prev_rank + 1:
+        if sorted_cards[0].rank == 14:
+            # if the last card is an Ace, check if its a Ace-5 straight
+            for i in range(0,4):
+                if sorted_cards[i].rank != i + 2:
+                    break
+                if i == 3:
+                    return True
+        for i in range(0, 5):
+            if sorted_cards[i].rank != prev_rank + 2:
                 return False
         return True
 

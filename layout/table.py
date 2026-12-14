@@ -3,7 +3,7 @@ import asyncio
 from textual.containers import Horizontal, Vertical
 from textual.widget import Widget
 
-from constants import MAX_BET, MIN_BET, PAUSE_DELAY, GameStage
+from constants import PAUSE_DELAY
 from layout.card_row import CardRow
 from layout.dealer_panel import DealerPanel
 from layout.sidebar import Sidebar
@@ -42,8 +42,6 @@ class Table(Widget):
 
     async def handle_player_submit(self):
         user_card_row = self.query_one("#user_card_row", CardRow)
-        dealer_panel = self.query_one("#dealer", DealerPanel)
-
         selected_indexes: list[int] = user_card_row.get_selected_cards()
 
         for index in selected_indexes:
@@ -57,11 +55,30 @@ class Table(Widget):
             user_card_row.update_cards()
             await asyncio.sleep(PAUSE_DELAY)
 
-        bet = self.query_one("#you", UserPanel).bet_amount
-        points = self.player.hand.score_hand() * bet
-
-        self.dealer.take_damage(points)
-        dealer_panel.update_chips()
+        self.run_dealer_turn()
 
     def run_dealer_turn(self):
-        pass
+        dealer_panel = self.query_one("#dealer", DealerPanel)
+
+        dealer_panel.handle_dealer_turn()
+        self.settle_round_winner()
+
+    def settle_round_winner(self):
+        is_player_win = self.game.compare_hands()
+        dealer_panel = self.query_one("#dealer", DealerPanel)
+        player_panel = self.query_one("#you", UserPanel)
+
+        if is_player_win is True:
+            bet = player_panel.bet_amount
+            points = self.player.hand.score_hand() * bet
+
+            self.dealer.take_damage(points)
+
+            dealer_panel.update_chips()
+        elif is_player_win is False:
+            bet = dealer_panel.bet_amount
+            points = self.dealer.hand.score_hand() * bet
+
+            self.player.take_damage(points)
+
+            player_panel.update_chips()

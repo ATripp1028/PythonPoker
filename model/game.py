@@ -1,6 +1,6 @@
 from random import shuffle
 
-from constants import HAND_SIZE, SUITS, GameStage
+from constants import HAND_SIZE, POKER_HANDS_LIST, SUITS, GameStage
 from model.card import Card
 from model.player import Player
 
@@ -43,6 +43,29 @@ class Game:
         self.shuffle_deck()
         self.deal_cards()
         self.game_stage = GameStage.ACTIONS
+
+    def compare_hands(self):
+        # returns true if player wins, false if dealer wins, None in a true tie
+        player_hand = self.player.hand.get_poker_hand()
+        dealer_hand = self.dealer.hand.get_poker_hand()
+
+        hands_are_equal = (
+            POKER_HANDS_LIST.index(player_hand) == POKER_HANDS_LIST.index(dealer_hand)
+        )
+
+        if POKER_HANDS_LIST.index(player_hand) < POKER_HANDS_LIST.index(dealer_hand):
+            return False
+        elif POKER_HANDS_LIST.index(player_hand) > POKER_HANDS_LIST.index(dealer_hand):
+            return True
+
+        player_score = self.player.hand.score_hand()
+        dealer_score = self.dealer.hand.score_hand()
+
+        if hands_are_equal and player_score > dealer_score:
+            return True
+        elif hands_are_equal and player_score < dealer_score:
+            return False
+        return None
 
     def handle_player_bet(self):
         pass# TODO: score hand, let dealer bet,

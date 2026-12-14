@@ -45,6 +45,18 @@ POKER_HANDS = Literal[
     "Straight Flush",
     "Royal Flush"
 ]
+POKER_HANDS_LIST = [
+    "High Card",
+    "Pair",
+    "Two Pair",
+    "Three of a Kind",
+    "Straight",
+    "Flush",
+    "Full House",
+    "Four of a Kind",
+    "Straight Flush",
+    "Royal Flush"
+]
 FIVE_CARD_HANDS = [
     "Straight",
     "Flush",
