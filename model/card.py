@@ -19,7 +19,7 @@ class Card:
 
     def __lt__(self, other):
         if not isinstance(other, Card):
-            return True
+            return False
         if self.rank < other.rank:
             return True
         if self.rank == other.rank and SUITS.index(self.suit) > SUITS.index(other.suit):

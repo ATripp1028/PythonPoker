@@ -1,12 +1,10 @@
 import asyncio
-import time
 
 from textual.app import App
 from textual.binding import Binding
 from textual.widgets import Footer, Header
 
 from constants import MAX_BET, MIN_BET, PAUSE_DELAY, GameStage
-from layout.card_box import CardBox
 from layout.card_row import CardRow
 from layout.dealer_panel import DealerPanel
 from layout.table import Table
@@ -58,28 +56,7 @@ class PyPoker(App):
         user_panel.toggle_select_card(index - 1)
 
     async def action_submit(self):
-        user_card_row = self.query_one("#user_card_row", CardRow)
-        dealer_panel = self.query_one("#dealer", DealerPanel)
-
-        selected_indexes: list[int] = user_card_row.get_selected_cards()
-
-        for index in selected_indexes:
-            self.player.hand.discard_one(index)
-            user_card_row.update_cards()
-            await asyncio.sleep(PAUSE_DELAY)
-
-        for index in selected_indexes:
-            card = self.game.deck.pop()
-            self.player.hand.draw_one_card(index, card)
-            user_card_row.update_cards()
-            await asyncio.sleep(PAUSE_DELAY)
-
-        bet = self.query_one("#you", UserPanel).bet_amount
-
-        points = self.player.hand.score_hand() * bet
-
-        self.dealer.take_damage(points)
-        dealer_panel.update_chips()
+        await self.query_one(Table).handle_player_submit()
 
 
     def check_action(self, action: str, parameters: tuple[object, ...]) -> bool | None:
