@@ -38,7 +38,7 @@ class CardRow(Widget):
                         yield Static(
                             content=f"[{i + 1}]",
                             id=f"card-{i}-label",
-                            classes="card-label"
+                            classes="card-label",
                         )
 
     def toggle_select_card(self, index: int):
@@ -47,7 +47,8 @@ class CardRow(Widget):
 
     def get_selected_cards(self):
         return [
-            i for i, card in enumerate(self.cards)
+            i
+            for i, card in enumerate(self.cards)
             if card is not None and self.query_one(f"#card-{i}", CardBox).is_selected
         ]
 

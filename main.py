@@ -24,7 +24,7 @@ class PyPoker(App):
         Binding("2", "select_card(2)", show=False),
         Binding("3", "select_card(3)", show=False),
         Binding("4", "select_card(4)", show=False),
-        Binding("5", "select_card(5)", show=False)
+        Binding("5", "select_card(5)", show=False),
     ]
 
     def __init__(self):
@@ -56,14 +56,10 @@ class PyPoker(App):
     async def action_submit(self):
         await self.query_one(Table).handle_player_submit()
 
-
     def check_action(self, action: str, parameters: tuple[object, ...]) -> bool | None:
         if action == "quit":
             return True
-        if (
-            is_betting_action(action) and
-            self.game.game_stage == GameStage.ACTIONS
-        ):
+        if is_betting_action(action) and self.game.game_stage == GameStage.ACTIONS:
             return True
         return False
 

@@ -31,30 +31,22 @@ class CardBox(Widget):
         color = self.get_box_color()
         body: str = ""
         if self.is_visible:
-            body = "\n".join([
-                f"{short_rank}      ",
-                "",
-                f"{suit_symbol}",
-                "",
-                f"     {'' if short_rank == '10' else ' '}{short_rank}"
-            ])
+            body = "\n".join(
+                [
+                    f"{short_rank}      ",
+                    "",
+                    f"{suit_symbol}",
+                    "",
+                    f"     {'' if short_rank == '10' else ' '}{short_rank}",
+                ]
+            )
         else:
-            body = "\n".join([
-                "",
-                "",
-                "?",
-                "",
-                ""
-            ])
-        yield Static(
-            content=body,
-            id="card-body",
-            classes=f"{color}"
-        )
+            body = "\n".join(["", "", "?", "", ""])
+        yield Static(content=body, id="card-body", classes=f"{color}")
 
     def get_box_color(self):
         if self.is_visible:
-            return SUIT_PALETTES['classic'][self.card.suit]
+            return SUIT_PALETTES["classic"][self.card.suit]
         return "white"
 
     def get_short_rank(self) -> str:
@@ -76,5 +68,5 @@ class CardBox(Widget):
 
     def watch_is_selected(self, val: bool):
         self.query_one(f".{self.get_box_color()}", Static).update_classes(
-            { "yellow-border": val, "white-border": not val }
+            {"yellow-border": val, "white-border": not val}
         )

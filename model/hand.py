@@ -3,8 +3,8 @@ from model.card import Card
 
 
 class Hand:
-    def __init__(self) -> None:
-        self.cards: list[Card | None] = []
+    def __init__(self, cards: list[Card | None] | None = None) -> None:
+        self.cards: list[Card | None] = cards if cards is not None else []
 
     def __str__(self) -> str:
         card_names: list[str] = []
@@ -68,10 +68,10 @@ class Hand:
         prev_rank = sorted_cards[0].rank
         if sorted_cards[0].rank == 14:
             # if the last card is an Ace, check if its a Ace-5 straight
-            for i in range(0,4):
+            for i in range(0, 4):
                 if sorted_cards[i].rank != i + 2:
                     break
-                if i == 3:
+                if i == 3:# loop never broke, hand is ace-5 straight
                     return True
         for i in range(0, 5):
             if sorted_cards[i].rank != prev_rank + 2:
@@ -79,7 +79,7 @@ class Hand:
         return True
 
     def is_pair(self, sorted_cards: list[Card]):
-        for i in range(1,5):
+        for i in range(1, 5):
             if sorted_cards[i].rank == sorted_cards[i - 1].rank:
                 return True
 
@@ -89,15 +89,15 @@ class Hand:
         poker_hand: POKER_HANDS = self.get_poker_hand()
         sorted_cards: list[Card] = self.get_sorted_hand()
 
-        if (poker_hand == "High Card"):
+        if poker_hand == "High Card":
             return sorted_cards[4].rank
         if poker_hand in FIVE_CARD_HANDS:
             return (
                 sum(card.rank for card in sorted_cards) * POKER_HAND_SCORES[poker_hand]
             )
-        if (poker_hand == "Two Pair"):
+        if poker_hand == "Two Pair":
             score = 0
-            for i in range(1,5):
+            for i in range(1, 5):
                 if sorted_cards[i].rank == sorted_cards[i - 1].rank:
                     score += sorted_cards[i].rank + sorted_cards[i - 1].rank
                     i += 1
@@ -106,7 +106,7 @@ class Hand:
 
         score = 0
         score_in_bank = 0
-        for i in range(1,5):
+        for i in range(1, 5):
             if sorted_cards[i].rank == sorted_cards[i - 1].rank:
                 score += sorted_cards[i - 1].rank
                 score_in_bank = sorted_cards[i].rank

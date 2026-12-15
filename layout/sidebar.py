@@ -12,7 +12,7 @@ class Sidebar(Widget):
 
     def render(self) -> RenderResult:
         return Content(
-"""1x: Pair
+            """1x: Pair
 2x: Two Pair
 3x: Three of a Kind
 4x: Straight
@@ -21,4 +21,5 @@ class Sidebar(Widget):
 25x: Four of a Kind
 50x: Straight Flush
 800x: Royal Flush
-            """)
+            """
+        )

@@ -49,8 +49,8 @@ class Game:
         player_hand = self.player.hand.get_poker_hand()
         dealer_hand = self.dealer.hand.get_poker_hand()
 
-        hands_are_equal = (
-            POKER_HANDS_LIST.index(player_hand) == POKER_HANDS_LIST.index(dealer_hand)
+        hands_are_equal = POKER_HANDS_LIST.index(player_hand) == POKER_HANDS_LIST.index(
+            dealer_hand
         )
 
         if POKER_HANDS_LIST.index(player_hand) < POKER_HANDS_LIST.index(dealer_hand):
@@ -68,4 +68,4 @@ class Game:
         return None
 
     def handle_player_bet(self):
-        pass# TODO: score hand, let dealer bet,
+        pass  # TODO: score hand, let dealer bet,
