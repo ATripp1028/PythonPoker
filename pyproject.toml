@@ -6,7 +6,6 @@ readme = "README.md"
 requires-python = ">=3.15"
 dependencies = [
     "pytest>=9.2.0",
-    "rich>=15.0.0",
     "textual>=8.2.8",
 ]
 
