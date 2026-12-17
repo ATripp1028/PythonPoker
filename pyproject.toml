@@ -54,3 +54,6 @@ venv = ".venv"
 reportImplicitOverride = false
 reportUnusedCallResult = false
 reportUnannotatedClassAttribute = false
+
+[tool.pytest.ini_options]
+pythonpath=["."]
