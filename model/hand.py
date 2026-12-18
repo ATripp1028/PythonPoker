@@ -71,7 +71,7 @@ class Hand:
             for i in range(0, 4):
                 if sorted_cards[i].rank != i + 2:
                     break
-                if i == 3:# loop never broke, hand is ace-5 straight
+                if i == 3:  # loop never broke, hand is ace-5 straight
                     return True
         for i in range(0, 5):
             if sorted_cards[i].rank != prev_rank + 2:
