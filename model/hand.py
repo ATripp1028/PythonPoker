@@ -37,11 +37,14 @@ class Hand:
         is_straight = not is_pair and self.is_straight(sorted_cards)
         is_flush = self.is_flush(sorted_cards)
 
+        # Hands are checked in reverse order of value, so highest value takes priority
         if is_straight and is_flush and card_1.rank == 10:
             return "Royal Flush"
         if is_straight and is_flush:
             return "Straight Flush"
         if card_1.rank == card_4.rank:
+            return "Four of a Kind"
+        if card_2.rank == card_5.rank:
             return "Four of a Kind"
         if card_1.rank == card_3.rank and card_4.rank == card_5.rank:
             return "Full House"
@@ -51,11 +54,19 @@ class Hand:
             return "Flush"
         if is_straight:
             return "Straight"
+        if not is_pair: # Everything less than straight is a superset of a pair
+            return "High Card"
         if card_1.rank == card_3.rank:
+            return "Three of a Kind"
+        if card_2.rank == card_4.rank:
+            return "Three of a Kind"
+        if card_3.rank == card_5.rank:
             return "Three of a Kind"
         if card_1.rank == card_2.rank and card_3.rank == card_4.rank:
             return "Two Pair"
         if card_1.rank == card_2.rank and card_4.rank == card_5.rank:
+            return "Two Pair"
+        if card_2.rank == card_3.rank and card_4.rank == card_5.rank:
             return "Two Pair"
         if is_pair:
             return "Pair"
@@ -65,17 +76,21 @@ class Hand:
         return sum(1 for card in sorted_cards if card.suit == sorted_cards[0].suit) == 5
 
     def is_straight(self, sorted_cards: list[Card]):
-        prev_rank = sorted_cards[0].rank
-        if sorted_cards[0].rank == 14:
+        if sorted_cards[4].rank == 14:
             # if the last card is an Ace, check if its a Ace-5 straight
             for i in range(0, 4):
+                # [0,1,2,3] => [2,3,4,5]
                 if sorted_cards[i].rank != i + 2:
                     break
                 if i == 3:  # loop never broke, hand is ace-5 straight
                     return True
-        for i in range(0, 5):
-            if sorted_cards[i].rank != prev_rank + 2:
+
+        prev_rank = sorted_cards[0].rank
+
+        for i in range(1, 5):
+            if sorted_cards[i].rank != prev_rank + 1:
                 return False
+            prev_rank = sorted_cards[i].rank
         return True
 
     def is_pair(self, sorted_cards: list[Card]):
