@@ -6,6 +6,7 @@ from textual.widget import Widget
 from constants import PAUSE_DELAY
 from layout.card_row import CardRow
 from layout.dealer_panel import DealerPanel
+from layout.end_modal import EndModal
 from layout.sidebar import Sidebar
 from layout.user_panel import UserPanel
 from model.game import Game
@@ -15,13 +16,14 @@ from model.player import Player
 class Table(Widget):
     DEFAULT_CSS = """
     PlayerPanel     { height: 1fr; border: round; border-title-align: center }
-    #game           { height: 1fr }
+    #game           { height: 1fr; layer: 0 }
     #players        { width: 3fr }
     #dealer         { border: round red }
     #you            { border: round green }
     #sidebar        { width: 1fr; border: round white }
     .hidden         { visibility: hidden }
     .error          { border: round red }
+    .victory        { border: round gold }
     """
 
     def __init__(self, game: Game):
@@ -36,6 +38,7 @@ class Table(Widget):
                 yield DealerPanel(player=self.dealer)
                 yield UserPanel(player=self.player)
             yield Sidebar("sidebar", game=self.game)
+            #yield EndModal()
 
     def update(self):
         self.query_one("#sidebar", Sidebar).refresh()
@@ -72,13 +75,18 @@ class Table(Widget):
             bet = player_panel.bet_amount
             points = self.player.hand.score_hand() * bet
 
-            self.dealer.take_damage(points)
+            if self.dealer.take_damage(points):
+                self.declare_winner(is_player_win)
 
             dealer_panel.update_chips()
         elif is_player_win is False:
             bet = dealer_panel.bet_amount
             points = self.dealer.hand.score_hand() * bet
 
-            self.player.take_damage(points)
+            if self.player.take_damage(points):
+                self.declare_winner(is_player_win)
 
             player_panel.update_chips()
+
+    def declare_winner(self, is_player_win: bool):
+        pass

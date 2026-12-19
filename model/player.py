@@ -9,3 +9,4 @@ class Player:
 
     def take_damage(self, damage: int):
         self.chips -= damage
+        return self.chips <= 0
