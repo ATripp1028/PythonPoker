@@ -6,7 +6,6 @@ from textual.widget import Widget
 from constants import PAUSE_DELAY
 from layout.card_row import CardRow
 from layout.dealer_panel import DealerPanel
-from layout.end_modal import EndModal
 from layout.sidebar import Sidebar
 from layout.user_panel import UserPanel
 from model.game import Game
@@ -16,7 +15,7 @@ from model.player import Player
 class Table(Widget):
     DEFAULT_CSS = """
     PlayerPanel     { height: 1fr; border: round; border-title-align: center }
-    #game           { height: 1fr; layer: 0 }
+    #game           { height: 1fr; width: 1fr }
     #players        { width: 3fr }
     #dealer         { border: round red }
     #you            { border: round green }
@@ -38,7 +37,6 @@ class Table(Widget):
                 yield DealerPanel(player=self.dealer)
                 yield UserPanel(player=self.player)
             yield Sidebar("sidebar", game=self.game)
-            #yield EndModal()
 
     def update(self):
         self.query_one("#sidebar", Sidebar).refresh()
@@ -89,4 +87,4 @@ class Table(Widget):
             player_panel.update_chips()
 
     def declare_winner(self, is_player_win: bool):
-        pass
+        self.app.exit()

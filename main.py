@@ -1,22 +1,22 @@
-import asyncio
-
 from textual.app import App
 from textual.binding import Binding
 from textual.widgets import Footer, Header
 
 from constants import MAX_BET, MIN_BET, GameStage
+from layout.quit_modal import QuitModal
 from layout.table import Table
 from layout.user_panel import UserPanel
 from model.game import Game
 from utils import is_betting_action
 
 
-class PyPoker(App):
+class PyPoker(App[bool]):
     CSS = """
-    Screen  { background: black; }
+    EndModal, QuitModal     { align: center middle }
+    Table                   { layers: below above; background: black }
     """
     BINDINGS = [
-        Binding("ctrl+q", "quit", "Quit"),
+        Binding("ctrl+q", "request_quit", "Quit"),
         Binding("<,comma,-,left", "decrease_bet", "Decrease Bet"),
         Binding(">,.,+,right", "increase_bet", "Increase Bet"),
         Binding("enter", "submit", "Submit Bet and Discard"),
@@ -56,8 +56,14 @@ class PyPoker(App):
     async def action_submit(self):
         await self.query_one(Table).handle_player_submit()
 
+    def action_request_quit(self):
+        def check_quit(quit: bool | None):
+            if quit:
+                self.exit()
+        self.push_screen(QuitModal(), check_quit)
+
     def check_action(self, action: str, parameters: tuple[object, ...]) -> bool | None:
-        if action == "quit":
+        if action == "request_quit":
             return True
         if is_betting_action(action) and self.game.game_stage == GameStage.ACTIONS:
             return True
