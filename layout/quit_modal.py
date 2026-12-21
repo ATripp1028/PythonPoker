@@ -1,3 +1,4 @@
+from textual.binding import Binding
 from textual.containers import Grid
 from textual.screen import ModalScreen
 from textual.widgets import Button, Label
@@ -27,11 +28,16 @@ class QuitModal(ModalScreen[bool]):
     }
     """
 
+    BINDINGS = [
+        Binding("ctrl+q, q", "quit", "Quit"),
+        Binding("escape", "cancel", "Cancel")
+    ]
+
     def compose(self):
         yield Grid(
             Label("Are you sure you want to quit?", id="question"),
-            Button("Quit", variant="error", id="quit"),
-            Button("Cancel", variant="primary", id="cancel"),
+            Button("(q) Quit", variant="error", id="quit"),
+            Button("(esc) Cancel", variant="primary", id="cancel"),
             id="dialog",
         )
 
@@ -40,3 +46,9 @@ class QuitModal(ModalScreen[bool]):
             self.dismiss(True)
         else:
             self.dismiss(False)
+
+    def action_quit(self):
+        self.dismiss(True)
+
+    def action_cancel(self):
+        self.dismiss(False)
