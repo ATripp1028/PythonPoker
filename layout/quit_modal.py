@@ -1,31 +1,26 @@
 from textual.binding import Binding
-from textual.containers import Grid
+from textual.containers import Grid, Horizontal, Vertical
 from textual.screen import ModalScreen
+from textual.widget import Widget
 from textual.widgets import Button, Label
 
 
 class QuitModal(ModalScreen[bool]):
     DEFAULT_CSS = """
     #dialog {
-        grid-size: 2;
-        grid-gutter: 1 2;
-        grid-rows: 1fr 3;
         padding: 0 1;
         width: 60;
         height: 11;
-        border: round gold;
+        border: round red;
     }
 
     #question {
-        column-span: 2;
         height: 1fr;
         width: 1fr;
         content-align: center middle;
     }
-
-    Button {
-        width: 100%;
-    }
+    #buttons    { height: 3 }
+    .spacer     { width: 1fr; visibility: hidden }
     """
 
     BINDINGS = [
@@ -34,12 +29,12 @@ class QuitModal(ModalScreen[bool]):
     ]
 
     def compose(self):
-        yield Grid(
-            Label("Are you sure you want to quit?", id="question"),
-            Button("(q) Quit", variant="error", id="quit"),
-            Button("(esc) Cancel", variant="primary", id="cancel"),
-            id="dialog",
-        )
+        with Vertical(id="dialog"):
+            yield Label("Are you sure you want to quit?", id="question")
+            with Horizontal(id="buttons"):
+                yield Button("(q) Quit", variant="error", id="quit")
+                yield Widget(classes="spacer")
+                yield Button("(esc) Cancel", variant="primary", id="cancel")
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "quit":
