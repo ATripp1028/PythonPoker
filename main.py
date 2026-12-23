@@ -3,6 +3,7 @@ from textual.binding import Binding
 from textual.widgets import Footer, Header
 
 from constants import MAX_BET, MIN_BET, GameStage
+from layout.game_over_modal import GameOverModal
 from layout.quit_modal import QuitModal
 from layout.table import Table
 from layout.user_panel import UserPanel
@@ -12,7 +13,7 @@ from utils import is_betting_action
 
 class PyPoker(App[bool]):
     CSS = """
-    EndModal, QuitModal     { align: center middle }
+    EndModal, GameOverModal { align: center middle }
     Table                   { layers: below above; background: black }
     """
     BINDINGS = [
@@ -62,6 +63,14 @@ class PyPoker(App[bool]):
                 self.exit()
         self.push_screen(QuitModal(), check_quit)
 
+    def on_table_game_over(self, message: Table.GameOver):
+        async def check_proceed(proceed: bool | None):
+            if proceed:
+                await self.restart_game()
+                return
+            self.exit()
+        self.push_screen(GameOverModal(message.is_player_win), check_proceed)
+
     def check_action(self, action: str, parameters: tuple[object, ...]) -> bool | None:
         if action == "request_quit":
             return True
@@ -69,6 +78,12 @@ class PyPoker(App[bool]):
             return True
         return False
 
+    async def restart_game(self):
+        self.game = Game()
+        self.player = self.game.player
+        self.dealer = self.game.dealer
+        self.game.handle_initial_draw()
+        await self.recompose()
 
 if __name__ == "__main__":
     PyPoker().run()

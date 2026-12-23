@@ -1,6 +1,7 @@
 import asyncio
 
 from textual.containers import Horizontal, Vertical
+from textual.message import Message
 from textual.widget import Widget
 
 from constants import PAUSE_DELAY
@@ -24,6 +25,11 @@ class Table(Widget):
     .error          { border: round red }
     .victory        { border: round gold }
     """
+
+    class GameOver(Message):
+        def __init__(self, is_player_win: bool):
+            super().__init__()
+            self.is_player_win = is_player_win
 
     def __init__(self, game: Game):
         super().__init__()
@@ -87,4 +93,4 @@ class Table(Widget):
             player_panel.update_chips()
 
     def declare_winner(self, is_player_win: bool):
-        self.app.exit()
+        self.post_message(self.GameOver(is_player_win))

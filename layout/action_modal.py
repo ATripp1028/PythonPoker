@@ -18,6 +18,7 @@ class ActionModal(ModalScreen[bool]):
     }
     #buttons    { height: 3 }
     .spacer     { width: 1fr; visibility: hidden }
+    .green      { border: round green }
     .red        { border: round red }
     """
 
@@ -48,3 +49,9 @@ class ActionModal(ModalScreen[bool]):
             self.dismiss(True)
         else:
             self.dismiss(False)
+
+    def action_proceed(self):
+        self.dismiss(True)
+
+    def action_cancel(self):
+        self.dismiss(False)

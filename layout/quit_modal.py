@@ -5,7 +5,7 @@ from layout.action_modal import ActionModal
 
 class QuitModal(ActionModal):
     BINDINGS = [
-        Binding("ctrl+q, q", "quit", "Quit"),
+        Binding("ctrl+q, q", "proceed", "Quit"),
         Binding("escape", "cancel", "Cancel")
     ]
 
@@ -17,9 +17,3 @@ class QuitModal(ActionModal):
             "(esc) Cancel",
             "red"
         )
-
-    def action_quit(self):
-        self.dismiss(True)
-
-    def action_cancel(self):
-        self.dismiss(False)
