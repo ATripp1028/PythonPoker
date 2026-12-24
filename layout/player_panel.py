@@ -2,6 +2,7 @@ from textual.reactive import reactive
 from textual.widget import Widget
 from textual.widgets import Label
 
+from constants import MIN_BET
 from model.player import Player
 
 
@@ -14,7 +15,7 @@ class PlayerPanel(Widget):
     Label               { padding-right: 5 }
     """
 
-    bet_amount: reactive[int] = reactive(5, init=False)
+    bet_amount: reactive[int] = reactive(MIN_BET, init=False)
 
     def __init__(self, player: Player, id: str, title: str):
         super().__init__(id=id)

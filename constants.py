@@ -23,11 +23,11 @@ SUIT_PALETTES = {
         "Clubs": "blue",
     },
 }
+
 HAND_SIZE = 5
 STARTING_CHIPS = 100
 MIN_BET = 1
-MAX_BET = 10
-
+MAX_BET = 5
 
 class GameStage(Enum):
     INITIAL_DRAW = 0
