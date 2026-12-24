@@ -62,15 +62,15 @@ class Table(Widget):
             user_card_row.update_cards()
             await asyncio.sleep(PAUSE_DELAY)
 
-        self.run_dealer_turn()
+        await self.run_dealer_turn()
 
-    def run_dealer_turn(self):
+    async def run_dealer_turn(self):
         dealer_panel = self.query_one("#dealer", DealerPanel)
 
         dealer_panel.handle_dealer_turn()
-        self.settle_round_winner()
+        await self.settle_round_winner()
 
-    def settle_round_winner(self):
+    async def settle_round_winner(self):
         is_player_win = self.game.compare_hands()
         dealer_panel = self.query_one("#dealer", DealerPanel)
         player_panel = self.query_one("#you", UserPanel)
@@ -83,6 +83,7 @@ class Table(Widget):
                 self.declare_winner(is_player_win)
 
             dealer_panel.update_chips()
+
         elif is_player_win is False:
             bet = dealer_panel.bet_amount
             points = self.dealer.hand.score_hand() * bet
@@ -92,5 +93,14 @@ class Table(Widget):
 
             player_panel.update_chips()
 
+        await self.reshuffle_deck()
+
     def declare_winner(self, is_player_win: bool):
         self.post_message(self.GameOver(is_player_win))
+
+    async def reshuffle_deck(self):
+        self.game.rebuild_deck()
+        self.game.shuffle_deck()
+        self.game.redeal_hands()
+
+        await self.recompose()

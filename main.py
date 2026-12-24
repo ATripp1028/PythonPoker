@@ -13,8 +13,8 @@ from utils import is_betting_action
 
 class PyPoker(App[bool]):
     CSS = """
-    EndModal, GameOverModal { align: center middle }
-    Table                   { layers: below above; background: black }
+    ActionModal     { align: center middle }
+    Table           { layers: below above; background: black }
     """
     BINDINGS = [
         Binding("ctrl+q", "request_quit", "Quit"),

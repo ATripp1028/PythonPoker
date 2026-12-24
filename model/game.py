@@ -2,6 +2,7 @@ from random import shuffle
 
 from constants import HAND_SIZE, POKER_HANDS_LIST, SUITS, GameStage
 from model.card import Card
+from model.hand import Hand
 from model.player import Player
 
 
@@ -19,6 +20,9 @@ class Game:
                 self.deck.append(Card(rank, suit))
 
         return self.deck
+
+    def rebuild_deck(self):
+        self.deck = self.build_deck()
 
     def shuffle_deck(self):
         shuffle(self.deck)
@@ -67,5 +71,8 @@ class Game:
             return False
         return None
 
-    def handle_player_bet(self):
-        pass  # TODO: score hand, let dealer bet,
+    def redeal_hands(self):
+        self.dealer.hand = Hand()
+        self.player.hand = Hand()
+
+        self.deal_cards()
