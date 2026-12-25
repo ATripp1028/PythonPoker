@@ -2,7 +2,7 @@ from textual.app import RenderResult
 from textual.content import Content
 from textual.widget import Widget
 
-from model.game import Game
+from pypoker.model.game import Game
 
 
 class Sidebar(Widget):

@@ -1,9 +1,9 @@
 from random import shuffle
 
-from constants import HAND_SIZE, POKER_HANDS_LIST, SUITS, GameStage
-from model.card import Card
-from model.hand import Hand
-from model.player import Player
+from pypoker.constants import HAND_SIZE, POKER_HANDS_LIST, SUITS, GameStage
+from pypoker.model.card import Card
+from pypoker.model.hand import Hand
+from pypoker.model.player import Player
 
 
 class Game:

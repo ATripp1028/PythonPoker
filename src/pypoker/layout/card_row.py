@@ -3,8 +3,8 @@ from textual.reactive import reactive
 from textual.widget import Widget
 from textual.widgets import Placeholder, Static
 
-from layout.card_box import CardBox
-from model.card import Card
+from pypoker.layout.card_box import CardBox
+from pypoker.model.card import Card
 
 
 class CardRow(Widget):

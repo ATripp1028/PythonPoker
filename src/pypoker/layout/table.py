@@ -4,13 +4,13 @@ from textual.containers import Horizontal, Vertical
 from textual.message import Message
 from textual.widget import Widget
 
-from constants import PAUSE_DELAY
-from layout.card_row import CardRow
-from layout.dealer_panel import DealerPanel
-from layout.sidebar import Sidebar
-from layout.user_panel import UserPanel
-from model.game import Game
-from model.player import Player
+from pypoker.constants import PAUSE_DELAY
+from pypoker.layout.card_row import CardRow
+from pypoker.layout.dealer_panel import DealerPanel
+from pypoker.layout.sidebar import Sidebar
+from pypoker.layout.user_panel import UserPanel
+from pypoker.model.game import Game
+from pypoker.model.player import Player
 
 
 class Table(Widget):

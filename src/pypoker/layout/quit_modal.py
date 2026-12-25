@@ -1,6 +1,6 @@
 from textual.binding import Binding
 
-from layout.action_modal import ActionModal
+from pypoker.layout.action_modal import ActionModal
 
 
 class QuitModal(ActionModal):

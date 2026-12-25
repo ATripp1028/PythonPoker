@@ -1,6 +1,6 @@
 import pytest
 
-from model.hand import Hand
+from pypoker.model.hand import Hand
 from tests.example_hands import (
     FLUSH_EXAMPLES,
     FOUR_OF_A_KIND_EXAMPLES,

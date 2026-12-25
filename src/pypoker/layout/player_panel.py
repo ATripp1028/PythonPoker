@@ -2,8 +2,8 @@ from textual.reactive import reactive
 from textual.widget import Widget
 from textual.widgets import Label
 
-from constants import MIN_BET
-from model.player import Player
+from pypoker.constants import MIN_BET
+from pypoker.model.player import Player
 
 
 class PlayerPanel(Widget):

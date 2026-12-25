@@ -1,9 +1,9 @@
 from textual.containers import Horizontal, Vertical
 from textual.widgets import Label
 
-from layout.card_row import CardRow
-from layout.player_panel import PlayerPanel
-from model.player import Player
+from pypoker.layout.card_row import CardRow
+from pypoker.layout.player_panel import PlayerPanel
+from pypoker.model.player import Player
 
 
 class DealerPanel(PlayerPanel):

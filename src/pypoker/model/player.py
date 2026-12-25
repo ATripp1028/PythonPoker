@@ -1,4 +1,4 @@
-from model.hand import Hand
+from pypoker.model.hand import Hand
 
 
 class Player:

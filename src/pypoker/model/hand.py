@@ -1,5 +1,5 @@
-from constants import FIVE_CARD_HANDS, POKER_HAND_SCORES, POKER_HANDS
-from model.card import Card
+from pypoker.constants import FIVE_CARD_HANDS, POKER_HAND_SCORES, POKER_HANDS
+from pypoker.model.card import Card
 
 
 class Hand:

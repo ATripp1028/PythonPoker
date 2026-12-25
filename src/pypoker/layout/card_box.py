@@ -2,8 +2,8 @@ from textual.reactive import reactive
 from textual.widget import Widget
 from textual.widgets import Static
 
-from constants import SUIT_GLYPHS, SUIT_PALETTES
-from model.card import Card
+from pypoker.constants import SUIT_GLYPHS, SUIT_PALETTES
+from pypoker.model.card import Card
 
 
 class CardBox(Widget):

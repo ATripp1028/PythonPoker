@@ -2,13 +2,13 @@ from textual.app import App
 from textual.binding import Binding
 from textual.widgets import Footer, Header
 
-from constants import MAX_BET, MIN_BET, GameStage
-from layout.game_over_modal import GameOverModal
-from layout.quit_modal import QuitModal
-from layout.table import Table
-from layout.user_panel import UserPanel
-from model.game import Game
-from utils import is_betting_action
+from pypoker.constants import MAX_BET, MIN_BET, GameStage
+from pypoker.layout.game_over_modal import GameOverModal
+from pypoker.layout.quit_modal import QuitModal
+from pypoker.layout.table import Table
+from pypoker.layout.user_panel import UserPanel
+from pypoker.model.game import Game
+from pypoker.utils import is_betting_action
 
 
 class PyPoker(App[bool]):
@@ -85,5 +85,5 @@ class PyPoker(App[bool]):
         self.game.handle_initial_draw()
         await self.recompose()
 
-if __name__ == "__main__":
+def main():
     PyPoker().run()

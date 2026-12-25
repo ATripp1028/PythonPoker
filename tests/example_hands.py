@@ -1,5 +1,5 @@
-from model.card import Card
-from model.hand import Hand
+from pypoker.model.card import Card
+from pypoker.model.hand import Hand
 
 HIGH_CARD_EXAMPLES = [
     Hand(

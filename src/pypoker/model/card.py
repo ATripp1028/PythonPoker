@@ -1,6 +1,6 @@
 from functools import total_ordering
 
-from constants import SUITS
+from pypoker.constants import SUITS
 
 
 @total_ordering
