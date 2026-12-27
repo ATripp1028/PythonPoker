@@ -2,16 +2,17 @@ from random import shuffle
 
 from pypoker.constants import HAND_SIZE, POKER_HANDS_LIST, SUITS, GameStage
 from pypoker.model.card import Card
+from pypoker.model.dealer import Dealer
 from pypoker.model.hand import Hand
-from pypoker.model.player import Player
+from pypoker.model.user import User
 
 
 class Game:
     def __init__(self):
         super().__init__()
         self.deck: list[Card] = []
-        self.dealer: Player = Player()
-        self.player: Player = Player(True)
+        self.dealer: Dealer = Dealer()
+        self.player: User = User()
         self.game_stage = GameStage.INITIAL_DRAW
 
     def build_deck(self):

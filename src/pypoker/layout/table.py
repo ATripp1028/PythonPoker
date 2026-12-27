@@ -9,8 +9,9 @@ from pypoker.layout.card_row import CardRow
 from pypoker.layout.dealer_panel import DealerPanel
 from pypoker.layout.sidebar import Sidebar
 from pypoker.layout.user_panel import UserPanel
+from pypoker.model.dealer import Dealer
 from pypoker.model.game import Game
-from pypoker.model.player import Player
+from pypoker.model.user import User
 
 
 class Table(Widget):
@@ -34,8 +35,8 @@ class Table(Widget):
     def __init__(self, game: Game):
         super().__init__()
         self.game: Game = game
-        self.dealer: Player = game.dealer
-        self.player: Player = game.player
+        self.dealer: Dealer = game.dealer
+        self.player: User = game.player
 
     def compose(self):
         with Horizontal(id="game"):

@@ -28,7 +28,6 @@ HAND_SIZE = 5
 STARTING_CHIPS = 100
 MIN_BET = 1
 MAX_BET = 5
-
 class GameStage(Enum):
     INITIAL_DRAW = 0
     ACTIONS = 1
@@ -47,7 +46,7 @@ POKER_HANDS = Literal[
     "Straight Flush",
     "Royal Flush",
 ]
-POKER_HANDS_LIST = [
+POKER_HANDS_LIST: list[POKER_HANDS] = [
     "High Card",
     "Pair",
     "Two Pair",
@@ -59,8 +58,18 @@ POKER_HANDS_LIST = [
     "Straight Flush",
     "Royal Flush",
 ]
-FIVE_CARD_HANDS = ["Straight", "Flush", "Full House", "Straight Flush", "Royal Flush"]
-
+FIVE_CARD_HANDS: list[POKER_HANDS] = [
+    "Straight",
+    "Flush",
+    "Full House",
+    "Straight Flush",
+    "Royal Flush"
+]
+# Hands that the dealer will automatically stand on
+STAND_HANDS: list[POKER_HANDS] = [
+    FIVE_CARD_HANDS,
+    "Four of a Kind"
+]
 POKER_HAND_SCORES = {
     "High Card": 1,
     "Pair": 2,
