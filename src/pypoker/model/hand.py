@@ -1,4 +1,4 @@
-from pypoker.constants import FIVE_CARD_HANDS, POKER_HAND_SCORES, POKER_HANDS
+from pypoker.constants import FIVE_CARD_HANDS, POKER_HAND, POKER_HAND_SCORES, SUIT
 from pypoker.model.card import Card
 
 
@@ -24,7 +24,7 @@ class Hand:
     def draw_one_card(self, index: int, card: Card):
         self.cards[index] = card
 
-    def get_poker_hand(self) -> POKER_HANDS:
+    def get_poker_hand(self) -> tuple[POKER_HAND, list[int] | None, SUIT | None]:
         sorted_cards = self.get_sorted_hand()
 
         card_1 = sorted_cards[0]
@@ -33,44 +33,45 @@ class Hand:
         card_4 = sorted_cards[3]
         card_5 = sorted_cards[4]
 
-        is_pair = self.is_pair(sorted_cards)
+        pair_index = self.get_pair_start_index(sorted_cards)
+        is_pair = pair_index is not None
         is_straight = not is_pair and self.is_straight(sorted_cards)
         is_flush = self.is_flush(sorted_cards)
 
         # Hands are checked in reverse order of value, so highest value takes priority
         if is_straight and is_flush and card_1.rank == 10:
-            return "Royal Flush"
+            return ("Royal Flush", None, card_1.suit)
         if is_straight and is_flush:
-            return "Straight Flush"
+            return ("Straight Flush", [card_1.rank, card_5.rank], card_1.suit)
         if card_1.rank == card_4.rank:
-            return "Four of a Kind"
+            return ("Four of a Kind", [card_1.rank], None)
         if card_2.rank == card_5.rank:
-            return "Four of a Kind"
+            return ("Four of a Kind", [card_2.rank], None)
         if card_1.rank == card_3.rank and card_4.rank == card_5.rank:
-            return "Full House"
+            return ("Full House", [card_1.rank, card_5.rank], None)
         if card_3.rank == card_5.rank and card_1.rank == card_2.rank:
-            return "Full House"
+            return ("Full House", [card_1.rank, card_5.rank], None)
         if is_flush:
-            return "Flush"
+            return ("Flush", None, card_1.suit)
         if is_straight:
-            return "Straight"
+            return ("Straight", [card_1.rank, card_5.rank], None)
         if not is_pair: # Everything less than straight is a superset of a pair
-            return "High Card"
+            return ("High Card", [card_5.rank], card_5.suit)
         if card_1.rank == card_3.rank:
-            return "Three of a Kind"
+            return ("Three of a Kind", [card_1.rank], None)
         if card_2.rank == card_4.rank:
-            return "Three of a Kind"
+            return ("Three of a Kind", [card_2.rank], None)
         if card_3.rank == card_5.rank:
-            return "Three of a Kind"
+            return ("Three of a Kind", [card_3.rank], None)
         if card_1.rank == card_2.rank and card_3.rank == card_4.rank:
-            return "Two Pair"
+            return ("Two Pair", [card_1.rank, card_3.rank], None)
         if card_1.rank == card_2.rank and card_4.rank == card_5.rank:
-            return "Two Pair"
+            return ("Two Pair", [card_1.rank, card_4.rank], None)
         if card_2.rank == card_3.rank and card_4.rank == card_5.rank:
-            return "Two Pair"
+            return ("Two Pair", [card_2.rank, card_4.rank], None)
         if is_pair:
-            return "Pair"
-        return "High Card"
+            return ("Pair", [sorted_cards[pair_index].rank], None)
+        return ("High Card", [card_5.rank], card_5.suit)
 
     def is_flush(self, sorted_cards: list[Card]):
         return sum(1 for card in sorted_cards if card.suit == sorted_cards[0].suit) == 5
@@ -93,15 +94,15 @@ class Hand:
             prev_rank = sorted_cards[i].rank
         return True
 
-    def is_pair(self, sorted_cards: list[Card]):
+    def get_pair_start_index(self, sorted_cards: list[Card]):
         for i in range(1, 5):
             if sorted_cards[i].rank == sorted_cards[i - 1].rank:
-                return True
+                return i
 
-        return False
+        return None
 
     def score_hand(self):
-        poker_hand: POKER_HANDS = self.get_poker_hand()
+        poker_hand, _ranks, _suit = self.get_poker_hand()
         sorted_cards: list[Card] = self.get_sorted_hand()
 
         if poker_hand == "High Card":

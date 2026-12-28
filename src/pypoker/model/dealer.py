@@ -24,4 +24,7 @@ class Dealer(Player):
         # stand without hesitation
         if poker_hand in STAND_HANDS:
             return []
+        if poker_hand == "Three of a Kind":
+            middle_card = sorted_cards[2]
+
         return card_indexes

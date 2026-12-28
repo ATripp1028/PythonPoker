@@ -1,23 +1,23 @@
 from functools import total_ordering
 
-from pypoker.constants import SUITS
+from pypoker.constants import SUIT, SUITS
 
 
 @total_ordering
 class Card:
-    def __init__(self, rank: int, suit: str) -> None:
+    def __init__(self, rank: int, suit: SUIT) -> None:
         self.rank: int = rank
-        self.suit: str = suit
+        self.suit: SUIT = suit
 
     def __str__(self) -> str:
         return f"{self.get_rank_name()} of {self.suit}"
 
-    def __eq__(self, other):
+    def __eq__(self, other: object):
         if not isinstance(other, Card):
             return False
         return self.rank == other.rank and self.suit == other.suit
 
-    def __lt__(self, other):
+    def __lt__(self, other: object):
         if not isinstance(other, Card):
             return False
         if self.rank < other.rank:

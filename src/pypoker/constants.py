@@ -2,7 +2,8 @@ from enum import Enum
 from typing import Literal
 
 RANKS = ["Ace", "King", "Queen", "Jack", "10", "9", "8", "7", "6", "5", "4", "3", "2"]
-SUITS = ["Spades", "Hearts", "Diamonds", "Clubs"]
+SUIT = Literal["Spades", "Hearts", "Diamonds", "Clubs"]
+SUITS: list[SUIT] = ["Spades", "Hearts", "Diamonds", "Clubs"]
 SUIT_GLYPHS = {
     "Spades": "\u2660",
     "Hearts": "\u2665",
@@ -34,7 +35,7 @@ class GameStage(Enum):
     APPLY_DAMAGE = 2
 
 
-POKER_HANDS = Literal[
+POKER_HAND = Literal[
     "High Card",
     "Pair",
     "Two Pair",
@@ -46,7 +47,7 @@ POKER_HANDS = Literal[
     "Straight Flush",
     "Royal Flush",
 ]
-POKER_HANDS_LIST: list[POKER_HANDS] = [
+POKER_HANDS_LIST: list[POKER_HAND] = [
     "High Card",
     "Pair",
     "Two Pair",
@@ -58,7 +59,7 @@ POKER_HANDS_LIST: list[POKER_HANDS] = [
     "Straight Flush",
     "Royal Flush",
 ]
-FIVE_CARD_HANDS: list[POKER_HANDS] = [
+FIVE_CARD_HANDS: list[POKER_HAND] = [
     "Straight",
     "Flush",
     "Full House",
@@ -66,7 +67,7 @@ FIVE_CARD_HANDS: list[POKER_HANDS] = [
     "Royal Flush"
 ]
 # Hands that the dealer will automatically stand on
-STAND_HANDS: list[POKER_HANDS] = [
+STAND_HANDS: list[POKER_HAND] = [
     FIVE_CARD_HANDS,
     "Four of a Kind"
 ]

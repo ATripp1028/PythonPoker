@@ -51,8 +51,8 @@ class Game:
 
     def compare_hands(self):
         # returns true if player wins, false if dealer wins, None in a true tie
-        player_hand = self.player.hand.get_poker_hand()
-        dealer_hand = self.dealer.hand.get_poker_hand()
+        player_hand, _ranks, _suit = self.player.hand.get_poker_hand()
+        dealer_hand, _ranks, _suit = self.dealer.hand.get_poker_hand()
 
         hands_are_equal = POKER_HANDS_LIST.index(player_hand) == POKER_HANDS_LIST.index(
             dealer_hand
