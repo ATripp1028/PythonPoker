@@ -1,5 +1,3 @@
-from random import randint
-
 from pypoker.constants import STAND_HANDS
 from pypoker.model.player import Player
 
@@ -16,15 +14,28 @@ class Dealer(Player):
         """
         unsorted_cards = self.hand.cards
         sorted_cards = self.hand.get_sorted_hand()
-        poker_hand = self.hand.get_poker_hand()
+        poker_hand, ranks, _suit = self.hand.get_poker_hand()
 
         card_indexes: list[int] = []
 
         # If the CPU's hand is already excellent and can't reasonably improve,
         # stand without hesitation
-        if poker_hand in STAND_HANDS:
+        if poker_hand in STAND_HANDS or ranks is None:
             return []
-        if poker_hand == "Three of a Kind":
-            middle_card = sorted_cards[2]
+
+        leftovers = []
+
+        if poker_hand != "High Card":
+            leftovers = [card for card in sorted_cards if card.rank not in ranks]
+        else:
+            if sorted_cards[4].rank>= 11:
+                leftovers = [
+                    card for card in sorted_cards if card.rank != sorted_cards[4].rank
+                ]
+            else:
+                leftovers = sorted_cards
+
+        for leftover in leftovers:
+            card_indexes.append(unsorted_cards.index(leftover))
 
         return card_indexes
