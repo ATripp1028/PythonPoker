@@ -1,7 +1,7 @@
+from enum import Enum
 from typing import Literal
 
-SUIT = Literal["Spades", "Hearts", "Diamonds", "Clubs"]
-POKER_HAND = Literal[
+PokerHand = Literal[
     "High Card",
     "Pair",
     "Two Pair",
@@ -13,3 +13,8 @@ POKER_HAND = Literal[
     "Straight Flush",
     "Royal Flush",
 ]
+Suit = Literal["Spades", "Hearts", "Diamonds", "Clubs"]
+class GameStage(Enum):
+    INITIAL_DRAW = 0
+    ACTIONS = 1
+    APPLY_DAMAGE = 2

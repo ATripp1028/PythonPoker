@@ -1,10 +1,11 @@
 from random import shuffle
 
-from pypoker.constants import HAND_SIZE, POKER_HANDS_LIST, SUITS, GameStage
+from pypoker.constants import HAND_SIZE, POKER_HANDS_LIST, SUITS
 from pypoker.model.card import Card
 from pypoker.model.dealer import Dealer
 from pypoker.model.hand import Hand
 from pypoker.model.user import User
+from pypoker.types import GameStage
 
 
 class Game:

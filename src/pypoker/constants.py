@@ -1,9 +1,7 @@
-from enum import Enum
+from pypoker.types import PokerHand, Suit
 
-from pypoker.types import POKER_HAND
-
-RANKS = ["Ace", "King", "Queen", "Jack", "10", "9", "8", "7", "6", "5", "4", "3", "2"]
-SUIT_GLYPHS = {
+SUITS: list[Suit] = ["Spades", "Hearts", "Diamonds", "Clubs"]
+SUIT_GLYPHS: dict[Suit, str] = {
     "Spades": "\u2660",
     "Hearts": "\u2665",
     "Diamonds": "\u2666",
@@ -28,12 +26,8 @@ HAND_SIZE = 5
 STARTING_CHIPS = 100
 MIN_BET = 1
 MAX_BET = 5
-class GameStage(Enum):
-    INITIAL_DRAW = 0
-    ACTIONS = 1
-    APPLY_DAMAGE = 2
 
-POKER_HANDS_LIST: list[POKER_HAND] = [
+POKER_HANDS_LIST: list[PokerHand] = [
     "High Card",
     "Pair",
     "Two Pair",
@@ -45,7 +39,7 @@ POKER_HANDS_LIST: list[POKER_HAND] = [
     "Straight Flush",
     "Royal Flush",
 ]
-FIVE_CARD_HANDS: list[POKER_HAND] = [
+FIVE_CARD_HANDS: list[PokerHand] = [
     "Straight",
     "Flush",
     "Full House",
@@ -53,11 +47,11 @@ FIVE_CARD_HANDS: list[POKER_HAND] = [
     "Royal Flush"
 ]
 # Hands that the dealer will automatically stand on
-STAND_HANDS: list[POKER_HAND] = [
+STAND_HANDS: list[PokerHand] = [
     *FIVE_CARD_HANDS,
     "Four of a Kind"
 ]
-POKER_HAND_SCORES = {
+POKER_HAND_SCORES: dict[PokerHand, int] = {
     "High Card": 1,
     "Pair": 2,
     "Two Pair": 3,
@@ -70,4 +64,4 @@ POKER_HAND_SCORES = {
     "Royal Flush": 800,
 }
 
-PAUSE_DELAY = 0.5
+PAUSE_DELAY: float = 0.5

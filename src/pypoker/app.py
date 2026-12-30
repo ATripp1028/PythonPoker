@@ -2,12 +2,13 @@ from textual.app import App
 from textual.binding import Binding
 from textual.widgets import Footer, Header
 
-from pypoker.constants import MAX_BET, MIN_BET, GameStage
+from pypoker.constants import MAX_BET, MIN_BET
 from pypoker.layout.game_over_modal import GameOverModal
 from pypoker.layout.quit_modal import QuitModal
 from pypoker.layout.table import Table
 from pypoker.layout.user_panel import UserPanel
 from pypoker.model.game import Game
+from pypoker.types import GameStage
 from pypoker.utils import is_betting_action
 
 

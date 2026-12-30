@@ -1,13 +1,14 @@
 from functools import total_ordering
 
-from pypoker.constants import SUIT, SUITS
+from pypoker.constants import SUITS
+from pypoker.types import Suit
 
 
 @total_ordering
 class Card:
-    def __init__(self, rank: int, suit: SUIT) -> None:
+    def __init__(self, rank: int, suit: Suit) -> None:
         self.rank: int = rank
-        self.suit: SUIT = suit
+        self.suit: Suit = suit
 
     def __str__(self) -> str:
         return f"{self.get_rank_name()} of {self.suit}"

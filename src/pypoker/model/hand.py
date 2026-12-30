@@ -1,5 +1,6 @@
-from pypoker.constants import FIVE_CARD_HANDS, POKER_HAND, POKER_HAND_SCORES, SUIT
+from pypoker.constants import FIVE_CARD_HANDS, POKER_HAND_SCORES
 from pypoker.model.card import Card
+from pypoker.types import PokerHand, Suit
 
 
 class Hand:
@@ -24,7 +25,7 @@ class Hand:
     def draw_one_card(self, index: int, card: Card):
         self.cards[index] = card
 
-    def get_poker_hand(self) -> tuple[POKER_HAND, list[int] | None, SUIT | None]:
+    def get_poker_hand(self) -> tuple[PokerHand, list[int] | None, Suit | None]:
         sorted_cards = self.get_sorted_hand()
 
         card_1 = sorted_cards[0]
