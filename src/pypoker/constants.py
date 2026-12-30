@@ -1,9 +1,8 @@
 from enum import Enum
-from typing import Literal
+
+from pypoker.types import POKER_HAND
 
 RANKS = ["Ace", "King", "Queen", "Jack", "10", "9", "8", "7", "6", "5", "4", "3", "2"]
-SUIT = Literal["Spades", "Hearts", "Diamonds", "Clubs"]
-SUITS: list[SUIT] = ["Spades", "Hearts", "Diamonds", "Clubs"]
 SUIT_GLYPHS = {
     "Spades": "\u2660",
     "Hearts": "\u2665",
@@ -34,19 +33,6 @@ class GameStage(Enum):
     ACTIONS = 1
     APPLY_DAMAGE = 2
 
-
-POKER_HAND = Literal[
-    "High Card",
-    "Pair",
-    "Two Pair",
-    "Three of a Kind",
-    "Straight",
-    "Flush",
-    "Full House",
-    "Four of a Kind",
-    "Straight Flush",
-    "Royal Flush",
-]
 POKER_HANDS_LIST: list[POKER_HAND] = [
     "High Card",
     "Pair",
@@ -68,7 +54,7 @@ FIVE_CARD_HANDS: list[POKER_HAND] = [
 ]
 # Hands that the dealer will automatically stand on
 STAND_HANDS: list[POKER_HAND] = [
-    FIVE_CARD_HANDS,
+    *FIVE_CARD_HANDS,
     "Four of a Kind"
 ]
 POKER_HAND_SCORES = {
