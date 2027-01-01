@@ -13,7 +13,7 @@ class Dealer(Player):
         while lesser hands will prompt the dealer to try for a better hand
         """
         unsorted_cards = self.hand.cards
-        sorted_cards = self.hand.get_sorted_hand()
+        sorted_cards = self.hand.sorted_cards
         poker_hand, ranks, _suit = self.hand.get_poker_hand()
 
         card_indexes: list[int] = []
