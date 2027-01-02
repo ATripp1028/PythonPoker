@@ -14,6 +14,8 @@ PokerHand = Literal[
     "Royal Flush",
 ]
 Suit = Literal["Spades", "Hearts", "Diamonds", "Clubs"]
+
+
 class GameStage(Enum):
     INITIAL_DRAW = 0
     ACTIONS = 1

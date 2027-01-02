@@ -28,7 +28,7 @@ class ActionModal(ModalScreen[bool]):
         question: str,
         action_label: str,
         cancel_label: str,
-        border_color: str
+        border_color: str,
     ):
         super().__init__(id=id)
         self.question = question

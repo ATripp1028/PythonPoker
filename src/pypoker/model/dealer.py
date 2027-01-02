@@ -28,7 +28,7 @@ class Dealer(Player):
         if poker_hand != "High Card":
             leftovers = [card for card in sorted_cards if card.rank not in ranks]
         else:
-            if sorted_cards[4].rank>= 11:
+            if sorted_cards[4].rank >= 11:
                 leftovers = [
                     card for card in sorted_cards if card.rank != sorted_cards[4].rank
                 ]

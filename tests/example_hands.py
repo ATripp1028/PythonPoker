@@ -50,7 +50,7 @@ PAIR_EXAMPLES = [
             Card(5, "Clubs"),
             Card(5, "Clubs"),
         ]
-    )
+    ),
 ]
 
 # One example per possible two pair position in sorted hand
@@ -81,7 +81,7 @@ TWO_PAIR_EXAMPLES = [
             Card(5, "Clubs"),
             Card(5, "Clubs"),
         ]
-    )
+    ),
 ]
 
 # One example per possible three of a kind position in sorted hand
@@ -112,7 +112,7 @@ THREE_OF_A_KIND_EXAMPLES = [
             Card(3, "Clubs"),
             Card(5, "Clubs"),
         ]
-    )
+    ),
 ]
 
 # examples for 2-6, A-5, and 10-A
@@ -143,7 +143,7 @@ STRAIGHT_EXAMPLES = [
             Card(13, "Clubs"),
             Card(11, "Clubs"),
         ]
-    )
+    ),
 ]
 
 FLUSH_EXAMPLES = [
@@ -176,7 +176,7 @@ FULL_HOUSE_EXAMPLES = [
             Card(3, "Clubs"),
             Card(5, "Clubs"),
         ]
-    )
+    ),
 ]
 
 FOUR_OF_A_KIND_EXAMPLES = [
@@ -197,7 +197,7 @@ FOUR_OF_A_KIND_EXAMPLES = [
             Card(5, "Clubs"),
             Card(5, "Clubs"),
         ]
-    )
+    ),
 ]
 
 STRAIGHT_FLUSH_EXAMPLES = [

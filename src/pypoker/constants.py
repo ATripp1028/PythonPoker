@@ -44,13 +44,10 @@ FIVE_CARD_HANDS: list[PokerHand] = [
     "Flush",
     "Full House",
     "Straight Flush",
-    "Royal Flush"
+    "Royal Flush",
 ]
 # Hands that the dealer will automatically stand on
-STAND_HANDS: list[PokerHand] = [
-    *FIVE_CARD_HANDS,
-    "Four of a Kind"
-]
+STAND_HANDS: list[PokerHand] = [*FIVE_CARD_HANDS, "Four of a Kind"]
 POKER_HAND_SCORES: dict[PokerHand, int] = {
     "High Card": 1,
     "Pair": 2,

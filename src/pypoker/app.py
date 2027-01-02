@@ -62,6 +62,7 @@ class PyPoker(App[bool]):
         def check_quit(quit: bool | None):
             if quit:
                 self.exit()
+
         self.push_screen(QuitModal(), check_quit)
 
     def on_table_game_over(self, message: Table.GameOver):
@@ -70,6 +71,7 @@ class PyPoker(App[bool]):
                 await self.restart_game()
                 return
             self.exit()
+
         self.push_screen(GameOverModal(message.is_player_win), check_proceed)
 
     def check_action(self, action: str, parameters: tuple[object, ...]) -> bool | None:
@@ -85,6 +87,7 @@ class PyPoker(App[bool]):
         self.dealer = self.game.dealer
         self.game.handle_initial_draw()
         await self.recompose()
+
 
 def main():
     PyPoker().run()

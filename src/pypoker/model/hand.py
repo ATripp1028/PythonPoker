@@ -58,7 +58,7 @@ class Hand:
             return ("Flush", None, card_1.suit)
         if is_straight:
             return ("Straight", [card_1.rank, card_5.rank], None)
-        if not is_pair: # Everything less than straight is a superset of a pair
+        if not is_pair:  # Everything less than straight is a superset of a pair
             return ("High Card", [card_5.rank], card_5.suit)
         if card_1.rank == card_3.rank:
             return ("Three of a Kind", [card_1.rank], None)
@@ -77,7 +77,14 @@ class Hand:
         return ("High Card", [card_5.rank], card_5.suit)
 
     def is_flush(self):
-        return sum(1 for card in self.sorted_cards if card.suit == self.sorted_cards[0].suit) == 5
+        return (
+            sum(
+                1
+                for card in self.sorted_cards
+                if card.suit == self.sorted_cards[0].suit
+            )
+            == 5
+        )
 
     def is_straight(self):
         if self.sorted_cards[4].rank == 14:
@@ -111,7 +118,8 @@ class Hand:
             return self.sorted_cards[4].rank
         if poker_hand in FIVE_CARD_HANDS:
             return (
-                sum(card.rank for card in self.sorted_cards) * POKER_HAND_SCORES[poker_hand]
+                sum(card.rank for card in self.sorted_cards)
+                * POKER_HAND_SCORES[poker_hand]
             )
         if poker_hand == "Two Pair":
             score = 0
